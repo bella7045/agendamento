@@ -1,0 +1,41 @@
+{
+  "name": "cute-nails-studio",
+  "version": "2.0.0",
+  "description": "Sistema profissional de agendamento de unhas - Cute Nails Studio",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "build": "echo 'No build process needed - static files ready for deployment'",
+    "deploy": "echo 'Ready for deployment to any web server'",
+    "dev": "npx serve . -l 3000 -o"
+  },
+  "keywords": [
+    "nails",
+    "manicure",
+    "pedicure",
+    "booking",
+    "scheduling",
+    "beauty",
+    "salon",
+    "appointment",
+    "professional"
+  ],
+  "author": "Cute Nails Studio",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bella7045/agendamento"
+  },
+  "homepage": "https://bella7045.github.io/agendamento/",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

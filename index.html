@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema profissional de agendamento de unhas - Cute Nails Studio">
+    <meta name="keywords" content="unhas, manicure, pedicure, agendamento, beleza, salão">
+    <meta name="author" content="Cute Nails Studio">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Cute Nails Studio - Agendamento Profissional">
+    <meta property="og:description" content="Transforme suas unhas em verdadeiras obras de arte">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bella7045.github.io/agendamento/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ff7fb3;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ff6fa3;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='url(%23grad)'/%3E%3Ctext x='50' y='65' font-family='Arial' font-size='40' text-anchor='middle' fill='white'%3E💅%3C/text%3E%3C/svg%3E">
+    
+    <title>Cute Nails Studio - Sistema de Agendamento</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="brand">
+                <div class="logo">💅</div>
+                <h1>Cute Nails Studio</h1>
+            </div>
+            
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="booking">
+                    <span class="nav-icon">📅</span>
+                    Agendar
+                </button>
+                <button class="nav-btn" data-tab="appointments">
+                    <span class="nav-icon">📋</span>
+                    Agendados
+                </button>
+                <button class="nav-btn" data-tab="chat">
+                    <span class="nav-icon">💬</span>
+                    Chat
+                </button>
+                <button class="nav-btn" data-tab="admin">
+                    <span class="nav-icon">⚙️</span>
+                    Admin
+                </button>
+                <button class="nav-btn" data-tab="register">
+                    <span class="nav-icon">👤</span>
+                    Cadastro
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Booking Section -->
+            <section id="booking" class="section active">
+                <div class="section-header">
+                    <h2>Agendar Horário</h2>
+                    <p>Escolha o serviço e horário desejado</p>
+                </div>
+                
+                <div class="card">
+                    <form id="bookingForm" class="form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="clientName">Nome Completo *</label>
+                                <input type="text" id="clientName" name="clientName" required placeholder="Seu nome completo">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="clientPhone">Telefone *</label>
+                                <input type="tel" id="clientPhone" name="clientPhone" required placeholder="(00) 90000-0000">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Serviço *</label>
+                                <select id="service" name="service" required>
+                                    <option value="">-- Selecione um serviço --</option>
+                                    <option value="manicure">Manicure</option>
+                                    <option value="pedicure">Pedicure</option>
+                                    <option value="gel">Alongamento em Gel</option>
+                                    <option value="gel-decor">Unhas em Gel + Decoração</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="date">Data *</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="time">Horário *</label>
+                                <input type="time" id="time" name="time" required>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="notes">Observações</label>
+                                <textarea id="notes" name="notes" placeholder="Alguma informação adicional?"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-icon">✅</span>
+                                Confirmar Agendamento
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('bookingForm').reset()">
+                                <span class="btn-icon">🔄</span>
+                                Limpar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Appointments Section -->
+            <section id="appointments" class="section">
+                <div class="section-header">
+                    <h2>Meus Agendamentos</h2>
+                    <p>Visualize e gerencie seus horários</p>
+                </div>
+                
+                <div class="card">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Telefone</th>
+                                    <th>Serviço</th>
+                                    <th>Data</th>
+                                    <th>Horário</th>
+                                    <th>Observações</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsBody">
+                                <!-- Appointments will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="noAppointments" class="empty-state">
+                        <span class="empty-icon">📅</span>
+                        <h3>Nenhum agendamento encontrado</h3>
+                        <p>Seus agendamentos aparecerão aqui</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat" class="section">
+                <div class="section-header">
+                    <h2>Chat de Atendimento</h2>
+                    <p>Converse diretamente com nossa equipe</p>
+                </div>
+                
+                <div class="card">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="client-selector">
+                                <label for="clientSelect">Cliente:</label>
+                                <select id="clientSelect" class="select">
+                                    <option value="">-- Selecione um cliente --</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="chat-welcome">
+                                <span class="welcome-icon">💬</span>
+                                <h3>Bem-vinda ao Chat!</h3>
+                                <p>Selecione um cliente para começar a conversar</p>
+                            </div>
+                        </div>
+                        
+                        <form id="chatForm" class="chat-form">
+                            <div class="input-group">
+                                <input type="text" id="messageInput" placeholder="Digite sua mensagem..." autocomplete="off">
+                                <button type="submit" class="btn btn-primary btn-small">
+                                    <span class="btn-icon">📤</span>
+                                    Enviar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Section -->
+            <section id="admin" class="section">
+                <div class="section-header">
+                    <h2>Painel Administrativo</h2>
+                    <p>Gerencie agendamentos e mensagens</p>
+                </div>
+                
+                <div class="card">
+                    <!-- Admin Login -->
+                    <div id="adminLogin" class="admin-login">
+                        <form id="adminLoginForm" class="form">
+                            <div class="form-group">
+                                <label for="adminPassword">Senha de Acesso</label>
+                                <input type="password" id="adminPassword" name="adminPassword" required placeholder="Digite a senha">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <span class="btn-icon">🔐</span>
+                                    Acessar Painel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Admin Panel -->
+                    <div id="adminPanel" class="admin-panel hidden">
+                        <div class="admin-header">
+                            <h3>Painel de Controle</h3>
+                            <div class="admin-controls">
+                                <button id="adminLogout" class="btn btn-secondary btn-small">
+                                    <span class="btn-icon">🚪</span>
+                                    Sair
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-chat">
+                            <div class="chat-header">
+                                <div class="client-selector">
+                                    <label for="adminClientSelect">Cliente:</label>
+                                    <select id="adminClientSelect" class="select">
+                                        <option value="">Todos os clientes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div id="adminMessages" class="chat-messages">
+                                <div class="chat-empty">
+                                    <span class="empty-icon">📭</span>
+                                    <p>Nenhuma mensagem encontrada</p>
+                                </div>
+                            </div>
+                            
+                            <form id="adminChatForm" class="chat-form">
+                                <div class="input-group">
+                                    <input type="text" id="adminMessageInput" placeholder="Digite sua resposta..." autocomplete="off">
+                                    <button type="submit" class="btn btn-primary btn-small">
+                                        <span class="btn-icon">📤</span>
+                                        Responder
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Register Section -->
+            <section id="register" class="section">
+                <div class="section-header">
+                    <h2>Cadastro de Cliente</h2>
+                    <p>Cadastre-se para ter acesso ao chat exclusivo</p>
+                </div>
+                
+                <div class="card">
+                    <form id="registerForm" class="form">
+                        <div class="form-group">
+                            <label for="registerName">Nome Completo *</label>
+                            <input type="text" id="registerName" name="registerName" required placeholder="Seu nome completo">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerPhone">Telefone *</label>
+                            <input type="tel" id="registerPhone" name="registerPhone" required placeholder="(00) 90000-0000">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-icon">✅</span>
+                                Cadastrar
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="info-box">
+                        <span class="info-icon">ℹ️</span>
+                        <p>Ao se cadastrar, você terá acesso direto ao nosso chat de atendimento.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cute Nails Studio</h3>
+                    <p class="footer-description">
+                        Transformando suas unhas em verdadeiras obras de arte com profissionalismo e dedicação.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <span class="social-icon">📷</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="WhatsApp">
+                            <span class="social-icon">💬</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <span class="social-icon">📘</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#booking" class="footer-link">Agendar Horário</a></li>
+                        <li><a href="#appointments" class="footer-link">Meus Agendamentos</a></li>
+                        <li><a href="#register" class="footer-link">Cadastrar-se</a></li>
+                        <li><a href="#chat" class="footer-link">Chat de Atendimento</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <ul class="footer-links">
+                        <li><span class="service-item">💅 Manicure</span></li>
+                        <li><span class="service-item">💅 Pedicure</span></li>
+                        <li><span class="service-item">💅 Alongamento em Gel</span></li>
+                        <li><span class="service-item">💅 Unhas em Gel + Decoração</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <div class="contact-info">
+                        <p class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <span>(00) 90000-0000</span>
+                        </p>
+                        <p class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span>Sua Cidade, Estado</span>
+                        </p>
+                        <p class="contact-item">
+                            <span class="contact-icon">⏰</span>
+                            <span>Seg-Sex: 9h-20h | Sáb: 8h-18h</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cute Nails Studio. Todos os direitos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" class="bottom-link">Política de Privacidade</a>
+                    <span class="separator">•</span>
+                    <a href="#" class="bottom-link">Termos de Serviço</a>
+                    <span class="separator">•</span>
+                    <a href="#" class="bottom-link">LGPD</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Animation -->
+    <div class="floating-animation">
+        <div class="nail-polish">
+            <div class="sparkle sparkle-1"></div>
+            <div class="sparkle sparkle-2"></div>
+            <div class="sparkle sparkle-3"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
